@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willian Castro | Personal Trainer</title>
+<meta name="description" content="Willian Castro, personal trainer. Hipertrofia e saúde, presencial ou online, de qualquer lugar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2EDE4;
+    --paper-deep: #E6DDCB;
+    --ink: #1B1A17;
+    --ink-soft: #4A4740;
+    --signal: #2F5F8F;
+    --signal-deep: #224868;
+    --block: #1C3550;
+    --moss: #3F5A3A;
+    --rule: #1B1A1733;
+    --font-display: "Familjen Grotesk", system-ui, sans-serif;
+    --font-body: "Source Serif 4", Georgia, serif;
+    --gutter: 16px;
+    --max: 1160px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #151411;
+      --paper-deep: #211F1A;
+      --ink: #F2EDE4;
+      --ink-soft: #BDB6A8;
+      --signal: #8DB9E3;
+      --signal-deep: #B3D3F0;
+      --block: #12223A;
+      --moss: #9FBF96;
+      --rule: #F2EDE433;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #151411;
+    --paper-deep: #211F1A;
+    --ink: #F2EDE4;
+    --ink-soft: #BDB6A8;
+    --signal: #8DB9E3;
+    --signal-deep: #B3D3F0;
+    --block: #12223A;
+    --moss: #9FBF96;
+    --rule: #F2EDE433;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  p { margin: 0 0 1em; max-width: 60ch; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .6em;
+    padding: 1em 1.6em;
+    background: var(--signal);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--signal-deep); }
+  .btn--ghost {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .btn--ghost:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+
+  /* ---------- Header ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { font-family: var(--font-display); font-weight: 700; text-decoration: none; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .top nav { display: flex; align-items: center; gap: 24px; font-family: var(--font-display); font-size: .98rem; }
+  .top nav a { text-decoration: none; }
+  .top nav a:not(.btn) { position: relative; }
+  .top nav a:not(.btn)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+    background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .top nav a:not(.btn):hover::after { transform: scaleX(1); }
+  .top .btn { padding: .6em 1.1em; font-size: .95rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(48px, 8vw, 104px) 0 clamp(64px, 9vw, 110px); }
+  .hero__grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.1fr .9fr; gap: 64px; } }
+  .hero__tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-weight: 600; font-size: .95rem;
+    color: var(--moss); margin-bottom: 24px;
+  }
+  .hero__tag::before { content: ""; width: 28px; height: 3px; background: var(--moss); border-radius: 2px; }
+  .hero h1 { font-size: clamp(2.9rem, 8.4vw, 6.6rem); }
+  .hero h1 em { font-style: normal; color: var(--signal); }
+  .hero__lead { margin-top: 28px; font-size: clamp(1.15rem, 2.2vw, 1.4rem); color: var(--ink-soft); max-width: 40ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+  .collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+  .collage .tall { grid-row: span 2; aspect-ratio: 3 / 4.4; }
+  .sticker {
+    position: absolute; left: -18px; bottom: 28px; z-index: 2;
+    background: var(--paper); color: var(--ink);
+    padding: 14px 20px; border-radius: 16px;
+    font-family: var(--font-display); font-weight: 600; font-size: .95rem; line-height: 1.25;
+    box-shadow: 0 18px 40px -18px var(--ink);
+    max-width: 230px;
+  }
+  .sticker strong { display: block; font-size: 1.15rem; color: var(--signal); }
+  @media (max-width: 560px) { .sticker { left: 10px; bottom: 10px; } }
+  .service { transition: transform .3s ease, box-shadow .3s ease; }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px var(--ink); }
+  .gallery figcaption {
+    position: absolute; left: 14px; bottom: 14px;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--font-display); font-weight: 600; font-size: .9rem;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .gallery figure { position: relative; }
+  .collage .sq { aspect-ratio: 1; }
+  .collage .sq + .sq { aspect-ratio: 1; }
+
+  .stats {
+    display: grid; grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    background: var(--paper-deep);
+  }
+  .stats div { padding: 28px 16px; text-align: left; }
+  .stats div + div { border-left: 1px solid var(--rule); }
+  .stats strong { display: block; font-family: var(--font-display); font-size: clamp(1.9rem, 4.4vw, 2.8rem); line-height: 1; color: var(--ink); }
+  .stats strong span { color: var(--signal); }
+  .stats span.label { display: block; margin-top: 8px; font-family: var(--font-display); font-size: .92rem; color: var(--ink-soft); }
+
+  section { padding: clamp(64px, 9vw, 120px) 0; }
+  .h2 { font-size: clamp(2.1rem, 4.8vw, 3.6rem); }
+  .eyebrow {
+    display: inline-block; margin-bottom: 18px;
+    font-family: var(--font-display); font-weight: 600; font-size: .95rem; color: var(--moss);
+  }
+
+  /* Sobre */
+  .split { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 880px) { .split { grid-template-columns: 5fr 7fr; gap: 88px; } }
+  .portrait { margin: 0; max-width: 440px; justify-self: center; }
+  .portrait img {
+    width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+    box-shadow: 0 0 0 10px var(--paper), 0 0 0 11px var(--signal), 0 40px 70px -40px var(--ink);
+  }
+
+  /* Serviços em cards */
+  .services { display: grid; gap: 20px; }
+  @media (min-width: 820px) { .services { grid-template-columns: repeat(3, 1fr); } }
+  .service {
+    padding: 34px 30px 36px;
+    border-radius: 22px;
+    background: var(--paper-deep);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .service--accent { background: var(--signal); color: #fff; }
+  .service.service--accent p { color: rgba(255,255,255,.9); }
+  .service h3 { font-size: 1.6rem; }
+  .service p { margin: 0; color: var(--ink-soft); }
+  .service .more {
+    margin-top: auto; padding-top: 10px;
+    font-family: var(--font-display); font-weight: 600; text-decoration: none;
+    border-bottom: 2px solid currentColor; align-self: flex-start;
+  }
+
+  /* Galeria */
+  .gallery { display: grid; gap: 14px; }
+  .gallery img { aspect-ratio: 4 / 5; }
+  @media (min-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery figure { margin: 0; overflow: hidden; border-radius: 22px; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .gallery figure:hover img { transform: scale(1.03); }
+  .gallery figcaption {
+    position: absolute; }
+  .gallery .shot { position: relative; }
+
+  /* Processo */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
+  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
+  .steps li { counter-increment: step; border-top: 3px solid var(--ink); padding-top: 22px; }
+  .steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 3.2rem; line-height: 1; color: var(--signal);
+    margin-bottom: 16px;
+  }
+  .steps h3 { font-size: 1.35rem; margin-bottom: 10px; }
+  .steps p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+  /* CTA final */
+  .cta {
+    background: var(--block); color: var(--paper);
+    border-radius: 32px;
+    margin: 0 auto clamp(64px, 9vw, 120px);
+    width: min(var(--max), 100% - var(--gutter) * 2);
+    padding: clamp(48px, 7vw, 92px) clamp(24px, 6vw, 80px);
+    position: relative; overflow: hidden;
+  }
+  .cta h2 { font-size: clamp(2.6rem, 6.8vw, 5.4rem); max-width: 14ch; }
+  .cta p { color: color-mix(in srgb, var(--paper) 78%, transparent); margin-top: 24px; font-size: 1.2rem; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .cta .btn--ghost { color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--paper); }
+  .cta .btn--ghost:hover { background: var(--paper); color: var(--ink); }
+
+  footer { padding: 0 0 48px; font-family: var(--font-display); font-size: .92rem; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-underline-offset: 3px; }
+
+  /* Instagram */
+  .ig-link {
+    display: inline-grid; place-items: center; flex: none;
+    width: 42px; height: 42px; border-radius: 50%;
+    color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink);
+    transition: color .2s ease, background .2s ease;
+  }
+  .ig-link svg { width: 20px; height: 20px; }
+  .ig-link:hover { background: var(--signal); color: #fff; box-shadow: none; }
+  .ig-inline { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+  .ig-inline svg { width: 18px; height: 18px; color: var(--signal); }
+
+  /* Para quem é */
+  .audience { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+  .audience li {
+    list-style: none; display: grid; gap: 8px 24px;
+    padding: 24px 0; border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 720px) { .audience li { grid-template-columns: 1fr 2fr; align-items: baseline; } }
+  .audience h3 { font-size: 1.35rem; }
+  .audience p { margin: 0; color: var(--ink-soft); }
+  .audience ul { margin: 0; padding: 0; }
+
+  /* FAQ */
+  .faq { border-top: 1px solid var(--rule); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary {
+    cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 24px 0;
+    font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.3;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--paper-deep); color: var(--signal);
+    font-size: 1.4rem; line-height: 1; transition: transform .25s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 26px; color: var(--ink-soft); }
+
+  /* Botão flutuante WhatsApp */
+  .wa-float {
+    position: fixed; right: 20px; bottom: 20px; z-index: 30;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--moss); color: #fff;
+    display: grid; place-items: center;
+    box-shadow: 0 14px 30px -10px var(--ink);
+    text-decoration: none;
+  }
+  .wa-float svg { width: 28px; height: 28px; }
+  .ig-float {
+    position: fixed; right: 20px; bottom: 90px; z-index: 30;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--paper); color: var(--ink);
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1.5px var(--ink), 0 14px 30px -10px var(--ink);
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+  }
+  .ig-float:hover { background: var(--signal); color: #fff; box-shadow: 0 14px 30px -10px var(--ink); }
+  .ig-float svg { width: 26px; height: 26px; }
+
+  /* Entrada do hero */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 .line { display: block; animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero h1 .line:nth-child(2) { animation-delay: .12s; }
+    .collage img { animation: rise 1s cubic-bezier(.2,.7,.2,1) .25s both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 560px) {
+    body { font-size: 1.05rem; }
+    .top nav a:not(.btn) { display: none; }
+    .collage .tall { aspect-ratio: 3 / 4; }
+    .stats div { padding: 20px 12px; }
+    .stats strong { font-size: 1.7rem; }
+    .stats span.label { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Willian Castro</a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Treinos</a>
+      <a href="#galeria">Resultados</a>
+      <a href="#sobre">Sobre</a>
+      <a class="ig-link" href="https://www.instagram.com/willcastro94_" target="_blank" rel="noopener" aria-label="Abrir o Instagram do Willian Castro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="btn" href="#contato">Quero começar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div class="hero__grid">
+      <div>
+        <p class="hero__tag">Personal trainer · Hipertrofia e saúde</p>
+        <h1>
+          <span class="line">Força, massa</span>
+          <span class="line">e <em>saúde</em> no seu ritmo.</span>
+        </h1>
+        <p class="hero__lead">
+          Sou Willian Castro, graduado em Educação Física. Já venci a obesidade
+          e hoje ajudo você a construir corpo e constância, presencialmente ou
+          online, de qualquer lugar.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="https://www.avaliacaofisica.app/#/r?t=D36mywIw6DY%3D" target="_blank" rel="noopener">Fazer minha avaliação física</a>
+          <a class="btn btn--ghost" href="#galeria">Ver resultados</a>
+          <a class="btn btn--ghost ig-inline" href="https://www.instagram.com/willcastro94_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
+        </div>
+      </div>
+
+      <div class="collage" aria-hidden="true">
+        <img class="tall" src="post-selfie.jpg" alt="" width="720" height="955">
+        <img class="sq" src="post-physique.jpg" alt="" width="720" height="810">
+        <img class="sq" src="post-treadmill.jpg" alt="" width="600" height="761">
+        <div class="sticker"><strong>Online</strong>Treine de qualquer lugar, com acompanhamento</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" role="list">
+    <div role="listitem"><strong>40</strong><span class="label">pessoas inscritas na avaliação</span></div>
+  </div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <span class="eyebrow">Como posso te ajudar</span>
+      <h2 class="h2" style="margin-bottom: 48px;">Escolha como quer treinar</h2>
+      <div class="services">
+        <article class="service">
+          <h3>Treino de hipertrofia</h3>
+          <p>Musculação para ganho de massa e força, com progressão planejada semana a semana e foco na sua execução.</p>
+        </article>
+        <article class="service service--accent">
+          <h3>Treino online</h3>
+          <p>Acompanhamento à distância para quem treina em casa, em outra cidade ou na própria academia.</p>
+          <a class="more" href="#contato">Quero treinar online</a>
+        </article>
+        <article class="service">
+          <h3>Avaliação física</h3>
+          <p>O ponto de partida. Você preenche a avaliação pelo link e definimos juntos as metas e o treino ideal.</p>
+          <a class="more" href="https://www.avaliacaofisica.app/#/r?t=D36mywIw6DY%3D" target="_blank" rel="noopener">Fazer avaliação</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" style="padding-top: 0;">
+    <div class="wrap">
+      <span class="eyebrow">Na prática</span>
+      <h2 class="h2" style="margin-bottom: 40px; max-width: 16ch;">Treino de verdade, sem filtro</h2>
+      <div class="gallery">
+        <figure><img src="post-lunge.jpg" alt="Willian Castro fazendo um alongamento de avanço ao ar livre" width="720" height="753" loading="lazy"><figcaption>Treino ao ar livre</figcaption></figure>
+        <figure><img src="post-lake.jpg" alt="Willian Castro em um deck à beira do lago" width="720" height="910" loading="lazy"><figcaption>Rotina e descanso</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" style="border-top: 1px solid var(--rule);">
+    <div class="wrap split">
+      <figure class="portrait">
+        <img src="willian.jpg" alt="Willian Castro, personal trainer" width="640" height="640">
+      </figure>
+      <div>
+        <span class="eyebrow">Sobre mim</span>
+        <h2 class="h2">Do ponto de partida ao shape.</h2>
+        <p style="margin-top: 28px;">Minha formação é em Educação Física e minha especialidade é hipertrofia com foco em saúde. Acredito que treino bom é o que cabe na sua rotina e que você consegue manter.</p>
+        <p>Eu mesmo passei pelo processo de sair da obesidade, então sei como é começar do zero, lidar com a falta de tempo e voltar a tentar depois de um dia ruim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo" style="padding-top: 0;">
+    <div class="wrap">
+      <span class="eyebrow">Passo a passo</span>
+      <h2 class="h2" style="margin-bottom: 56px; max-width: 18ch;">Como começar</h2>
+      <ol class="steps">
+        <li>
+          <h3>Avaliação</h3>
+          <p>Preencha a avaliação física e me conte sua rotina e seus objetivos.</p>
+        </li>
+        <li>
+          <h3>Planejamento</h3>
+          <p>Monto o treino de acordo com o seu tempo, equipamento e nível atual.</p>
+        </li>
+        <li>
+          <h3>Acompanhamento</h3>
+          <p>Ajustamos a carga e a estratégia conforme você evolui.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="para-quem" style="padding-top: 0;">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Para quem é</span>
+        <h2 class="h2">Se você está começando ou voltando, este treino é para você.</h2>
+      </div>
+      <ul class="audience" style="margin:0;padding:0;">
+        <li><h3>Quem está começando</h3><p>Sem experiência com musculação? Eu monto um treino simples, que você consegue seguir sem se sentir perdido.</p></li>
+        <li><h3>Quem parou de treinar</h3><p>Voltar depois de um tempo parado é mais fácil com carga certa e progressão combinada.</p></li>
+        <li><h3>Quem treina em casa ou fora da cidade</h3><p>O treino online se adapta ao local e ao material que você tem.</p></li>
+        <li><h3>Quem quer mais saúde junto com o shape</h3><p>Hipertrofia e saúde andam juntas. O objetivo é que você se sinta bem além da estética.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0;">
+    <div class="wrap">
+      <span class="eyebrow">Dúvidas comuns</span>
+      <h2 class="h2" style="margin-bottom: 40px;">Perguntas frequentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Preciso ir à academia para treinar online?</summary>
+          <p>Não necessariamente. O treino é montado para o lugar onde você treina, seja academia ou casa, com o material que você tem.</p>
+        </details>
+        <details>
+          <summary>Como funciona a avaliação física?</summary>
+          <p>Você preenche a avaliação pelo link. Com as suas informações, eu monto o ponto de partida do seu treino.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva para ver resultados?</summary>
+          <p>Depende de constância, alimentação e descanso. Eu ajusto o treino para você manter o ritmo sem se desgastar.</p>
+        </details>
+        <details>
+          <summary>Como faço para começar?</summary>
+          <p>Faça a avaliação física pelo link ou me chame no WhatsApp. Respondo para entender seu objetivo antes de começar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contato" style="padding-top: clamp(48px, 7vw, 92px);">
+    <h2>Bora começar?</h2>
+    <p>Faça sua avaliação física ou me chame para tirar dúvidas.</p>
+    <div class="cta__actions">
+      <a class="btn" href="https://www.avaliacaofisica.app/#/r?t=D36mywIw6DY%3D" target="_blank" rel="noopener">Fazer avaliação física</a>
+      <a class="btn btn--ghost" href="https://wa.me/5511976891681" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<a class="ig-float" href="https://www.instagram.com/willcastro94_" target="_blank" rel="noopener" aria-label="Abrir o Instagram do Willian Castro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+
+<a class="wa-float" href="https://wa.me/5511976891681" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.13c-.25.7-1.45 1.34-2 1.42-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37l.57.01c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg>
+</a>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano"></span> Willian Castro</span>
+    <a class="ig-inline" href="https://www.instagram.com/willcastro94_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>@willcastro94_</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
